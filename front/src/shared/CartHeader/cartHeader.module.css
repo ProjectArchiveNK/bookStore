@@ -1,0 +1,57 @@
+.wrapper__orderActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wrapper__numberOrder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid #4361ee;
+  color: black;
+}
+
+.wrapper__orderInfo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.wrapper__orderHint {
+  color: grey;
+}
+
+.wrapper__catalogButton,
+.wrapper__catalogClear {
+  padding: 10px 16px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition-duration: 200ms;
+  color: white;
+  background-color: #4361ee;
+}
+
+.wrapper__catalogClear {
+  background-color: transparent;
+  color: black;
+  border: 2px solid #4361ee;
+}
+
+.wrapper__catalogButton:hover,
+.wrapper__catalogClear:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transform: translateY(-5px);
+}
+
+.wrapper__catalogButton svg,
+.wrapper__catalogClear svg {
+  font-size: 22px;
+}

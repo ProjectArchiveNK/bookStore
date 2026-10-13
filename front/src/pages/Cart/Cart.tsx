@@ -1,28 +1,22 @@
 import styles from "./cart.module.css";
-import { useSelector, useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "../../app/store/store";
 import { booksInfo } from "../../data/books";
+import { ShoppingCartOutlined } from "@ant-design/icons";
+import { motion } from "framer-motion";
+import CartSummary from "../../shared/CartSummary/CartSummary";
+import CartHeader from "../../shared/CartHeader/CartHeader";
+import CartItem from "../../shared/CartItem/CartItem";
 import {
-  PlusOutlined,
-  MinusOutlined,
-  DeleteOutlined,
-  CreditCardOutlined,
-  ShoppingCartOutlined,
-  SearchOutlined,
-} from "@ant-design/icons";
-import {
-  increaseQuantity,
+  clearCart,
   decreaseQuantity,
+  increaseQuantity,
   removeFromCart,
 } from "../../app/store/cartSlice";
-import { AnimatePresence, motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import { Button } from "antd";
 
 const Cart = () => {
   const booksId = useSelector((state: RootState) => state.cart.books);
   const dispatch = useDispatch();
-  const navigate = useNavigate();
 
   const booksCart = booksId.map((item) => ({
     ...booksInfo.find((book) => book.id === item.id),
@@ -36,92 +30,32 @@ const Cart = () => {
 
   return (
     <div className={styles.wrapper}>
-      <AnimatePresence>
-        {booksCart.map((book, index) => (
-          <motion.div
-            key={book.id}
-            initial={{ opacity: 0, y: -30 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, x: "100vw", transition: { duration: 0.3 } }}
-            transition={{ duration: 1, delay: index * 0.1 }}
-            className={styles.wrapper__book}
-          >
-            <div className={styles.wrapper__bookContent}>
-              <img src={book.image} alt="book__foto" />
+      <CartHeader booksCart={booksCart} onClear={() => dispatch(clearCart())} />
 
-              <div className={styles.wrapper__info}>
-                <h3>{book.bookName}</h3>
-                <p>{book.bookAuthor}</p>
-                <h4>{`${book.bookPrice.toLocaleString("ru-RU")} ₽ × ${book.quantity} = ${(book.bookPrice * book.quantity).toLocaleString("ru-RU")} ₽`}</h4>
-              </div>
-            </div>
+      <CartItem
+        booksCart={booksCart}
+        onDecrease={(id) => dispatch(decreaseQuantity(id))}
+        onIncrease={(id) => dispatch(increaseQuantity(id))}
+        onRemove={(id) => dispatch(removeFromCart(id))}
+      />
 
-            <div className={styles.wrapper__quantity}>
-              <button
-                className={styles.wrapper__quantityButton}
-                onClick={() => dispatch(decreaseQuantity(book.id))}
-              >
-                <MinusOutlined />
-              </button>
+      {booksCart.length > 0 ? (
+        <CartSummary totalPrice={totalPrice} />
+      ) : (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3 }}
+          className={styles.wrapper__empty}
+        >
+          <ShoppingCartOutlined className={styles.wrapper__searchIcon} />
 
-              <span className={styles.wrapper__quantityValue}>
-                {book.quantity}
-              </span>
-
-              <button
-                className={styles.wrapper__quantityButton}
-                onClick={() => dispatch(increaseQuantity(book.id))}
-              >
-                <PlusOutlined />
-              </button>
-
-              <button
-                className={styles.wrapper__deleteButton}
-                onClick={() => dispatch(removeFromCart(book.id))}
-              >
-                <DeleteOutlined />
-              </button>
-            </div>
-          </motion.div>
-        ))}
-
-        {booksCart.length > 0 ? (
-          <div className={styles.wrapper__total}>
-            <div className={styles.wrapper__summary}>
-              <p>Итого:</p>
-              <strong>{totalPrice.toLocaleString("ru-RU")} ₽</strong>
-            </div>
-
-            <button className={styles.wrapper__checkout}>
-              <CreditCardOutlined /> Оформить заказ
-            </button>
+          <div className={styles.wrapper__catalogText}>
+            <p>Корзина пуста</p>
+            <p>Добавьте книги из каталога</p>
           </div>
-        ) : (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className={styles.wrapper__empty}
-          >
-            <ShoppingCartOutlined className={styles.wrapper__searchIcon} />
-
-            <div className={styles.wrapper__catalogText}>
-              <p>Ваша корзина пуста</p>
-              <p>Добавьте книги из каталога</p>
-            </div>
-
-            <button
-              onClick={() => navigate("/catalog")}
-              className={styles.wrapper__catalogButton}
-            >
-              <SearchOutlined /> Перейти в каталог
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <Button href="https://t.me/nikita_kytilov?text=XXXXSSSS" target="_blank">
-        Написать мне
-      </Button>
+        </motion.div>
+      )}
     </div>
   );
 };

@@ -62,7 +62,7 @@ export const booksInfo = [
   {
     id: 7,
     image: "/books/test__foto6.png",
-    bookName: "Властелин колец 6",
+    bookName: "Властелин колец 7",
     bookAuthor: "Дж. Р. Толкин 6",
     bookPrice: 5006,
     delay: 500,
@@ -72,7 +72,7 @@ export const booksInfo = [
   {
     id: 8,
     image: "/books/test__foto6.png",
-    bookName: "Властелин колец 6",
+    bookName: "Властелин колец 8",
     bookAuthor: "Дж. Р. Толкин 6",
     bookPrice: 5006,
     delay: 500,
@@ -82,7 +82,7 @@ export const booksInfo = [
   {
     id: 9,
     image: "/books/test__foto6.png",
-    bookName: "Властелин колец 6",
+    bookName: "Властелин колец 9",
     bookAuthor: "Дж. Р. Толкин 6",
     bookPrice: 5006,
     delay: 500,
@@ -91,12 +91,13 @@ export const booksInfo = [
   },
   {
     id: 10,
-    image: "/books/test__foto6.png",
-    bookName: "Властелин колец 6",
-    bookAuthor: "Дж. Р. Толкин 6",
-    bookPrice: 5006,
+    image: "/books/test__foto7.jpg",
+    bookName: "Клуб инфантильных идиотов",
+    bookAuthor: "Новиков Александр",
+    bookPrice: 499,
     delay: 500,
-    description: "Описание книги 6 ...",
+    description:
+      "Быть тупым — удобно. Ничего не менять — ещё проще. Всегда можно найти виноватого и продолжать жить так, будто тебе все должны. Но что, если однажды за тебя решат, каким ты должен быть? Появляется новый проект — «Воспитатель». Его задача проста: исправить мужчин, неспособных справиться с собственной жизнью. Каждый будет подчинён новым правилам. Каждый будет разобран и переписан заново. И пока одни примут это как спасение, остаётся главный вопрос: как долго будут исправлять ненадёжных мужчин — и кто окажется следующим?",
     isFeatured: false,
   },
 ];

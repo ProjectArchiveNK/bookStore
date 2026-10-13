@@ -2,6 +2,8 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   books: [],
+  orderNumber: null,
+  buyNowBook: null,
 };
 
 const cartSlice = createSlice({
@@ -37,9 +39,42 @@ const cartSlice = createSlice({
     removeFromCart: (state, action) => {
       state.books = state.books.filter((book) => book.id !== action.payload);
     },
+    clearCart: (state) => {
+      state.books = [];
+    },
+    setOrderNumber: (state, action) => {
+      state.orderNumber = action.payload;
+    },
+    setBuyNowBook: (state, action) => {
+      state.buyNowBook = {
+        id: action.payload,
+        quantity: 1,
+      };
+    },
+    increaseBuyNowQuantity: (state) => {
+      if (state.buyNowBook) state.buyNowBook.quantity += 1;
+    },
+    decreaseBuyNowQuantity: (state) => {
+      if (state.buyNowBook && state.buyNowBook.quantity > 1) {
+        state.buyNowBook.quantity -= 1;
+      }
+    },
+    clearBuyNowBook: (state) => {
+      state.buyNowBook = null;
+    },
   },
 });
 
-export const { addToCart, increaseQuantity, decreaseQuantity, removeFromCart } =
-  cartSlice.actions;
+export const {
+  addToCart,
+  increaseQuantity,
+  decreaseQuantity,
+  removeFromCart,
+  setOrderNumber,
+  clearCart,
+  setBuyNowBook,
+  increaseBuyNowQuantity,
+  decreaseBuyNowQuantity,
+  clearBuyNowBook,
+} = cartSlice.actions;
 export default cartSlice.reducer;

@@ -56,11 +56,13 @@
 .actions {
   display: flex;
   justify-self: end;
+  align-items: center;
   gap: 16px;
 }
 
 .actions svg {
   font-size: 26px;
+  padding: 5px;
   color: black;
   transition-duration: 200ms;
 }
@@ -68,6 +70,33 @@
 .actions svg:hover {
   color: #4361ee;
   transform: translateY(-2px);
+}
+
+.orderPopover {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.orderIcon svg {
+  background-color: #f72585;
+  color: white;
+  border-radius: 50%;
+  padding: 5px;
+  animation: orderIconColor 5s forwards;
+  animation-delay: 3s;
+}
+
+@keyframes orderIconColor {
+  from {
+    color: white;
+    background-color: #f72585;
+  }
+
+  to {
+    color: black;
+    background-color: transparent;
+  }
 }
 
 .cart {

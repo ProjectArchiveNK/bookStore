@@ -1,16 +1,20 @@
 import styles from "./header.module.css";
 import { NavLink } from "react-router-dom";
-import { Layout, Button } from "antd";
+import { Layout, Button, Popover } from "antd";
 import {
   BookOutlined,
+  ExclamationOutlined,
   SearchOutlined,
   ShoppingCartOutlined,
 } from "@ant-design/icons";
 import { useSelector } from "react-redux";
 import type { RootState } from "../../app/store/store";
+import CopyButton from "../../shared/CopyButton/CopyButton";
 
 const Header = () => {
   const booksId = useSelector((state: RootState) => state.cart.books);
+  const orderNumber = useSelector((state: RootState) => state.cart.orderNumber);
+
   const totalQuantity = booksId.reduce(
     (total, book) => total + book.quantity,
     0,
@@ -22,6 +26,7 @@ const Header = () => {
     { path: "/cart", label: "Корзина" },
     // { path: "/profile", label: "Профиль" },
   ];
+
   return (
     <Layout.Header className={styles.header}>
       <NavLink to="/" className={styles.logo}>
@@ -40,6 +45,23 @@ const Header = () => {
       </nav>
 
       <div className={styles.actions}>
+        {orderNumber && (
+          <Popover
+            content={
+              <div className={styles.orderPopover}>
+                <p>
+                  Ваш заказ: <strong>{orderNumber}</strong>
+                </p>
+
+                <CopyButton />
+              </div>
+            }
+            trigger="click"
+          >
+            <ExclamationOutlined className={styles.orderIcon} />
+          </Popover>
+        )}
+
         <NavLink to="/">
           <BookOutlined />
         </NavLink>

@@ -85,6 +85,39 @@
   background-color: #3a56d4;
 }
 
+.card__quantity {
+  height: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 8px;
+  box-sizing: border-box;
+  padding: 10px;
+  background-color: rgb(67, 97, 238, 0.1);
+}
+
+.card__quantity button {
+  width: 30px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  font-size: 14px;
+  background-color: transparent;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.card__quantity button:hover {
+  background-color: #4361ee;
+  color: white;
+  transform: scale(1.1);
+}
+
 @keyframes slideIn {
   from {
     opacity: 0;
