@@ -1,5 +1,5 @@
 .copyButton {
-  padding: 5px 10px;
+  padding: 3px 10px;
   border-radius: 6px;
   font-size: 16px;
   border: none;
@@ -21,4 +21,14 @@
 
 .wrapper__copiedIcon {
   color: #52c41a;
+}
+
+@media (max-width: 650px) {
+  .wrapper__copyText {
+    display: none;
+  }
+
+  .copyButton {
+    border: 1.5px solid #4361ee;
+  }
 }

@@ -16,8 +16,8 @@ const OrderNumberStep = ({ orderNumber, isLoading, onSubmit }) => {
       </div>
 
       <div className={styles.infoBlock}>
-        <p>Перейдите в Telegram и отправьте автору номер заказа.</p>
-        <p>Номер заказа появится сверху справа и в корзине.</p>
+        <p>Заказ придёт на почту, автор свяжется выбранным способом.</p>
+        <p>Номер заказа появится сверху и в корзине.</p>
       </div>
 
       <button
@@ -26,7 +26,7 @@ const OrderNumberStep = ({ orderNumber, isLoading, onSubmit }) => {
         className={`${styles.orderButton} ${styles.button}`}
       >
         <CheckOutlined />
-        {isLoading ? "Отправка..." : "Написать автору"}
+        {isLoading ? "Отправка..." : "Оформить заказ"}
       </button>
     </div>
   );

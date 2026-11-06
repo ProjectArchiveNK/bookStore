@@ -2,6 +2,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
 }
 
 .wrapper__numberOrder {
@@ -9,20 +10,30 @@
   flex-direction: column;
   align-items: center;
   gap: 5px;
-  padding: 20px;
   border-radius: 10px;
   border: 2px solid #4361ee;
   color: black;
 }
 
+.wrapper__orderPlaceholder {
+  padding: 9px 16px;
+}
+
+.orderInfo__text {
+  display: flex;
+  gap: 5px;
+}
+
+.orderLabel,
+.orderInfo__numberLabel {
+  display: none;
+}
+
 .wrapper__orderInfo {
   display: flex;
   align-items: center;
+  padding: 6px 16px;
   gap: 20px;
-}
-
-.wrapper__orderHint {
-  color: grey;
 }
 
 .wrapper__catalogButton,
@@ -54,4 +65,71 @@
 .wrapper__catalogButton svg,
 .wrapper__catalogClear svg {
   font-size: 22px;
+}
+
+.wrapper__catalogClear {
+  gap: 0px;
+}
+
+.wrapper__catalogClear svg {
+  display: none;
+  font-size: 20px;
+}
+
+@media (max-width: 500px) {
+  .wrapper__catalogButtonText {
+    display: none;
+  }
+  .wrapper__catalogButton,
+  .wrapper__numberOrder,
+  .wrapper__catalogClear {
+    border-radius: 6px;
+  }
+}
+
+@media (max-width: 450px) {
+  .wrapper__catalogClearText {
+    display: none;
+  }
+
+  .wrapper__catalogClear svg {
+    display: flex;
+  }
+
+  .wrapper__catalogClear {
+    padding: 10px;
+    gap: 0px;
+    background-color: transparent;
+    color: grey;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .wrapper__catalogButton {
+    padding: 10px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 350px) {
+  .wrapper__orderTest,
+  .orderInfo__label {
+    display: none;
+  }
+
+  .orderLabel,
+  .orderInfo__numberLabel {
+    display: flex;
+  }
+
+  .wrapper__orderInfo {
+    padding: 6px 10px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 270px) {
+  .orderInfo__numberLabel {
+    display: none;
+  }
 }

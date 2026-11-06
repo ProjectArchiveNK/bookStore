@@ -1,73 +1,115 @@
 import styles from "./cartItem.module.css";
 import { AnimatePresence, motion } from "framer-motion";
-import { PlusOutlined, MinusOutlined, DeleteOutlined } from "@ant-design/icons";
+import { DeleteOutlined, ThunderboltOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
+import {
+  addToCart,
+  changeVersion,
+  decreaseQuantity,
+  increaseQuantity,
+  removeFromCart,
+} from "../../app/store/cartSlice";
+import { useDispatch } from "react-redux";
+import BookFormat from "../BookFormat/BookFormat";
+import QuantityControl from "../QuantityControl/QuantityControl";
 
-const CartItem = ({ booksCart, onDecrease, onIncrease, onRemove }) => {
+const CartItem = ({ booksCart, showBuyButton = false }) => {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
-
-  console.log("booksCart", booksCart);
 
   return (
     <>
       <AnimatePresence>
-        {booksCart.map((book, index) => (
-          <motion.div
-            key={book.id}
-            initial={{ opacity: 0, y: -30 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, x: "100vw", transition: { duration: 0.3 } }}
-            transition={{ duration: 1, delay: index * 0.1 }}
-            className={styles.wrapper__book}
-            onClick={() => navigate(`/books/${10}`)}
-          >
-            <div className={styles.wrapper__bookContent}>
-              <img src={book.image} alt="book__foto" />
+        {booksCart.map((book, index) => {
+          const unitPrice =
+            book.version === "printed" ? book.printPrice : book.bookPrice;
 
-              <div className={styles.wrapper__info}>
-                <h3>{book.bookName}</h3>
-                <p>{book.bookAuthor}</p>
-                <h4>{`${book.bookPrice.toLocaleString("ru-RU")} ₽ × ${book.quantity} = ${(book.bookPrice * book.quantity).toLocaleString("ru-RU")} ₽`}</h4>
+          return (
+            <motion.div
+              key={book.id}
+              initial={{ opacity: 0, y: -30 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, x: "100vw", transition: { duration: 0.3 } }}
+              transition={{ duration: 1, delay: index * 0.1 }}
+              onClick={() => navigate(`/books/${book.id}`)}
+              className={styles.wrapper__book}
+            >
+              <div className={styles.wrapper__bookContent}>
+                <img src={book.image} alt="book__foto" />
+
+                <div className={styles.wrapper__info}>
+                  <div className={styles.wrapper__bookTitle}>
+                    <h3>{book.bookName}</h3>
+                    <p>{book.bookAuthor}</p>
+                  </div>
+
+                  <p className={styles.wrapper__description}>
+                    Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                    Doloremque in adipisci dicta voluptas molestiae iusto autem
+                    voluptate, nemo quos nihil quam rerum, impedit ab sunt saepe
+                    fugiat eligendi. Obcaecati, nostrum.
+                  </p>
+
+                  <div className={styles.wrapper__format}>
+                    <BookFormat
+                      version={book.version}
+                      setVersion={(value) =>
+                        dispatch(changeVersion({ id: book.id, version: value }))
+                      }
+                      printPrice={book.printPrice}
+                      bookPrice={book.bookPrice}
+                    />
+
+                    {showBuyButton && (
+                      <button
+                        className={styles.wrapper__buyNow}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          dispatch(
+                            addToCart({
+                              id: Number(book.id),
+                              version: book.version,
+                            }),
+                          );
+                          navigate(`/buy-now/${book.id}`);
+                        }}
+                      >
+                        <ThunderboltOutlined />
+                        Купить сейчас
+                      </button>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
 
-            <div className={styles.wrapper__quantity}>
-              <button
-                className={styles.wrapper__quantityButton}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onDecrease(book.id);
-                }}
-              >
-                <MinusOutlined />
-              </button>
+              <div className={styles.wrapper__quantity}>
+                <button
+                  className={styles.wrapper__deleteButton}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    dispatch(removeFromCart(book.id));
+                  }}
+                >
+                  <DeleteOutlined />
+                </button>
 
-              <span className={styles.wrapper__quantityValue}>
-                {book.quantity}
-              </span>
+                <div className={styles.wrapper__priceQuantity}>
+                  {book.version === "printed" && (
+                    <QuantityControl
+                      quantity={book.quantity}
+                      onIncrease={() => dispatch(increaseQuantity(book.id))}
+                      onDecrease={() => dispatch(decreaseQuantity(book.id))}
+                    />
+                  )}
 
-              <button
-                className={styles.wrapper__quantityButton}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onIncrease(book.id);
-                }}
-              >
-                <PlusOutlined />
-              </button>
-
-              <button
-                className={styles.wrapper__deleteButton}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onRemove(book.id);
-                }}
-              >
-                <DeleteOutlined />
-              </button>
-            </div>
-          </motion.div>
-        ))}
+                  <h3>
+                    {(unitPrice * book.quantity).toLocaleString("ru-RU")}₽
+                  </h3>
+                </div>
+              </div>
+            </motion.div>
+          );
+        })}
       </AnimatePresence>
     </>
   );

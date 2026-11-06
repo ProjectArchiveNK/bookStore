@@ -2,18 +2,21 @@ import styles from "./bookCard.module.css";
 import { Card } from "antd";
 import {
   ShoppingCartOutlined,
-  ExclamationCircleOutlined,
-  MinusOutlined,
-  PlusOutlined,
+  ThunderboltOutlined,
+  CheckOutlined,
 } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import {
   addToCart,
-  increaseQuantity,
+  changeVersion,
   decreaseQuantity,
+  increaseQuantity,
 } from "../../app/store/cartSlice";
 import type { RootState } from "../../app/store/store";
+import BookFormat from "../BookFormat/BookFormat";
+import { useState } from "react";
+import QuantityControl from "../QuantityControl/QuantityControl";
 
 type BookCardProps = {
   id: number;
@@ -21,6 +24,7 @@ type BookCardProps = {
   bookName: string;
   bookAuthor: string;
   bookPrice: number;
+  printPrice: number;
   delay: number;
 };
 
@@ -29,15 +33,26 @@ const BookCard = ({
   image,
   bookAuthor,
   bookPrice,
+  printPrice,
   bookName,
   delay,
 }: BookCardProps) => {
   const books = useSelector((state: RootState) => state.cart.books);
-  const buyNowBook = useSelector((state: RootState) => state.cart.buyNowBook);
+
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  console.log("BookCard buyNowBook - ", buyNowBook);
+  const cartBook = books.find((book) => book.id === id);
+  const [selectedVersion, setSelectedVersion] = useState("electronic");
+  const version = cartBook?.version ?? selectedVersion;
+
+  const setVersion = (value) => {
+    setSelectedVersion(value);
+
+    if (cartBook) {
+      dispatch(changeVersion({ id, version: value }));
+    }
+  };
 
   return (
     <>
@@ -56,56 +71,62 @@ const BookCard = ({
 
           <p className={styles.card__author}>{bookAuthor}</p>
 
-          <h4 className={styles.card__price}>
-            {bookPrice.toLocaleString("ru-RU")} ₽
-          </h4>
+          <BookFormat
+            version={version}
+            setVersion={setVersion}
+            printPrice={printPrice}
+            bookPrice={bookPrice}
+            showIcons={false}
+          />
 
-          {books.some((book) => book.id === id) ? (
-            <div className={styles.card__quantity}>
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  dispatch(decreaseQuantity(id));
-                }}
-              >
-                <MinusOutlined />
-              </button>
-
-              <strong>{books.find((book) => book.id === id)?.quantity}</strong>
-
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  dispatch(increaseQuantity(id));
-                }}
-              >
-                <PlusOutlined />
-              </button>
-            </div>
-          ) : (
-            <div className={styles.card__actions}>
+          <div className={styles.card__actions}>
+            {!cartBook && (
               <button
                 className={styles.card__buy}
                 onClick={(e) => {
                   e.stopPropagation();
-                  dispatch(addToCart(id));
+                  dispatch(addToCart({ id: Number(id), version }));
                 }}
               >
                 <p style={{ fontSize: "22px" }}>
                   <ShoppingCartOutlined />
                 </p>
 
-                <p style={{ fontSize: "16px" }}>В корзину</p>
+                <p style={{ fontSize: "16px" }} className={styles.buyText}>
+                  В корзину
+                </p>
               </button>
+            )}
 
-              <button
-                className={styles.card__info}
-                onClick={() => navigate(`/books/${id}`)}
-              >
-                <ExclamationCircleOutlined />
+            {cartBook && version === "electronic" && (
+              <button className={styles.card__added}>
+                <p>
+                  <CheckOutlined />
+                </p>
+
+                <p className={styles.addedText}>Добавлено!</p>
               </button>
-            </div>
-          )}
+            )}
+
+            {cartBook && version === "printed" && (
+              <QuantityControl
+                quantity={cartBook.quantity}
+                onIncrease={() => dispatch(increaseQuantity(id))}
+                onDecrease={() => dispatch(decreaseQuantity(id))}
+              />
+            )}
+
+            <button
+              className={styles.card__buyNow}
+              onClick={(e) => {
+                e.stopPropagation();
+                dispatch(addToCart({ id: Number(id), version }));
+                navigate(`/buy-now/${id}`);
+              }}
+            >
+              <ThunderboltOutlined />
+            </button>
+          </div>
         </div>
       </Card>
     </>

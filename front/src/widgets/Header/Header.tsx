@@ -62,15 +62,15 @@ const Header = () => {
           </Popover>
         )}
 
-        <NavLink to="/">
+        <NavLink to="/" className={styles.homeIcon}>
           <BookOutlined />
         </NavLink>
 
-        <NavLink to="/catalog">
+        <NavLink to="/catalog" className={styles.searchIcon}>
           <SearchOutlined />
         </NavLink>
 
-        <NavLink to="/cart" className={styles.cart}>
+        <NavLink to="/cart" className={styles.cartIcon}>
           <ShoppingCartOutlined />
           <p>{totalQuantity}</p>
         </NavLink>

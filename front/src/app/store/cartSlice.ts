@@ -3,7 +3,6 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
   books: [],
   orderNumber: null,
-  buyNowBook: null,
 };
 
 const cartSlice = createSlice({
@@ -11,14 +10,15 @@ const cartSlice = createSlice({
   initialState,
   reducers: {
     addToCart: (state, action) => {
-      const book = state.books.find((book) => book.id === action.payload);
+      const { id, version = "electronic" } = action.payload;
 
-      if (book) {
-        book.quantity += 1;
-      } else {
+      const book = state.books.find((book) => book.id === id);
+
+      if (!book) {
         state.books.push({
-          id: action.payload,
+          id: id,
           quantity: 1,
+          version,
         });
       }
     },
@@ -45,22 +45,17 @@ const cartSlice = createSlice({
     setOrderNumber: (state, action) => {
       state.orderNumber = action.payload;
     },
-    setBuyNowBook: (state, action) => {
-      state.buyNowBook = {
-        id: action.payload,
-        quantity: 1,
-      };
-    },
-    increaseBuyNowQuantity: (state) => {
-      if (state.buyNowBook) state.buyNowBook.quantity += 1;
-    },
-    decreaseBuyNowQuantity: (state) => {
-      if (state.buyNowBook && state.buyNowBook.quantity > 1) {
-        state.buyNowBook.quantity -= 1;
+    changeVersion: (state, action) => {
+      const { id, version } = action.payload;
+      const book = state.books.find((book) => book.id === id);
+
+      if (book) {
+        book.version = version;
+
+        if (version === "electronic") {
+          book.quantity = 1;
+        }
       }
-    },
-    clearBuyNowBook: (state) => {
-      state.buyNowBook = null;
     },
   },
 });
@@ -72,9 +67,6 @@ export const {
   removeFromCart,
   setOrderNumber,
   clearCart,
-  setBuyNowBook,
-  increaseBuyNowQuantity,
-  decreaseBuyNowQuantity,
-  clearBuyNowBook,
+  changeVersion,
 } = cartSlice.actions;
 export default cartSlice.reducer;

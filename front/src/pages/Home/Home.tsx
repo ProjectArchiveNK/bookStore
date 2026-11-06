@@ -1,4 +1,3 @@
-// главная
 import styles from "./home.module.css";
 import { booksInfo } from "../../data/books";
 import BookCard from "../../shared/BookCard/BookCard";
@@ -17,6 +16,7 @@ const Home = () => {
             bookName={book.bookName}
             bookAuthor={book.bookAuthor}
             bookPrice={book.bookPrice}
+            printPrice={book.printPrice}
             delay={book.delay}
           />
         ))}

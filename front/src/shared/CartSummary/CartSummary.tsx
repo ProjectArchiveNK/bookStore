@@ -1,13 +1,16 @@
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import styles from "./cartSummary.module.css";
 import type { RootState } from "../../app/store/store";
 import { useNavigate } from "react-router-dom";
 import { CreditCardOutlined } from "@ant-design/icons";
-import { clearBuyNowBook } from "../../app/store/cartSlice";
 
-const CartSummary = ({ totalPrice }) => {
+type CartSummaryProps = {
+  totalPrice: number;
+  selectedBookId?: number;
+};
+
+const CartSummary = ({ totalPrice, selectedBookId }: CartSummaryProps) => {
   const orderNumber = useSelector((state: RootState) => state.cart.orderNumber);
-  const dispatch = useDispatch();
   const navigate = useNavigate();
 
   return (
@@ -18,16 +21,15 @@ const CartSummary = ({ totalPrice }) => {
       </div>
 
       <div className={styles.wrapper__checkoutActions}>
-        {orderNumber && (
-          <p>При оформлении нового заказа вы получите новый номер заказа.</p>
-        )}
+        {orderNumber && <p>При новом заказе номер изменится</p>}
 
         <button
           className={styles.wrapper__checkout}
-          onClick={() => {
-            dispatch(clearBuyNowBook());
-            navigate("/checkout");
-          }}
+          onClick={() =>
+            navigate("/checkout", {
+              state: selectedBookId ? { selectedBookId } : null,
+            })
+          }
         >
           <CreditCardOutlined /> Оформить заказ
         </button>

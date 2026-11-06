@@ -7,7 +7,8 @@
   color: white;
 }
 
-.column {
+.column,
+.columnNav {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -24,13 +25,27 @@
   color: #9ca3af;
 }
 
-.column a {
+.columnLink {
   color: #d1d5db;
   text-decoration: none;
   transition-duration: 200ms;
 }
 
-.column a:hover {
+.columnNavIcons {
+  display: none;
+  justify-content: space-between;
+}
+
+.columnIcon svg {
+  font-size: 20px;
+  color: white;
+  padding: 15px;
+  /* border-radius: 50%; */
+  border-radius: 10px;
+  border: 1px solid white;
+}
+
+.columnLink:hover {
   color: white;
   transform: translateX(10px);
 }
@@ -59,4 +74,51 @@
 
 .telegram:hover button {
   color: #f72585;
+}
+
+@media (max-width: 1000px) {
+  .wrapper {
+    grid-template-columns: 4fr 1fr 2fr;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 850px) {
+  .wrapper {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 24px;
+  }
+
+  .columnNavIcons {
+    display: flex;
+  }
+
+  .columnNav {
+    grid-column: 1 / -1;
+  }
+
+  .columnLink,
+  .columnNav h4 {
+    display: none;
+  }
+
+  .column {
+    gap: 5px;
+  }
+
+  .column h3,
+  .column h4 {
+    margin: 0 0 5px;
+  }
+}
+
+@media (max-width: 550px) {
+  .wrapper {
+    /* gap: 60px; */
+    /* padding: 20px 24px; */
+    grid-template-columns: 1fr;
+    padding: 20px 5px;
+    gap: 20px;
+  }
 }

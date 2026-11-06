@@ -1,27 +1,29 @@
 .wrapper__book {
+  flex: 1;
   border-radius: 15px;
   padding: 15px 20px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-.wrapper__book {
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
 .wrapper__bookContent {
-  height: 130px;
+  width: 80%;
+  min-width: 0;
+  height: 150px;
   display: flex;
 }
 
 .wrapper__book img {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
   margin-right: 15px;
-  border-radius: 15px;
+  border-radius: 10px;
 }
 
 .wrapper__info {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -31,53 +33,77 @@
   color: grey;
 }
 
-.wrapper__info h4 {
+.wrapper__info strong {
   color: #4361ee;
+}
+
+.wrapper__bookTitle {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.wrapper__bookTitle h3,
+.wrapper__bookTitle p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wrapper__description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.wrapper__format {
+  width: 300px;
 }
 
 .wrapper__quantity {
   display: flex;
-  align-items: center;
-  gap: 15px;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: end;
+  align-self: stretch;
 }
 
-.wrapper__quantityButton {
-  width: 30px;
-  aspect-ratio: 1 / 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  border-radius: 50%;
-  font-size: 14px;
-  background-color: rgb(128, 128, 128, 0.2);
-  cursor: pointer;
-  transition: 200ms ease;
+.wrapper__quantity h3 {
+  color: #4361ee;
 }
 
-.wrapper__quantityButton:hover {
-  background-color: #4361ee;
-  color: white;
-  transform: scale(1.1);
+.versionSwitch :global(.ant-segmented-item) {
+  color: grey;
 }
 
-.wrapper__quantityValue {
-  min-width: 24px;
-  text-align: center;
-  font-weight: 600;
+.versionSwitch :global(.ant-segmented-item-selected) {
+  color: #4361ee;
 }
 
 .wrapper__deleteButton {
+  padding: 10px;
   margin-left: 10px;
+  border-radius: 10px;
   border: none;
   background: none;
   cursor: pointer;
   font-size: 22px;
   color: grey;
   transition-duration: 200ms;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .wrapper__deleteButton:hover {
   color: #f72585;
   transform: scale(1.1);
+}
+
+.wrapper__priceQuantity {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }

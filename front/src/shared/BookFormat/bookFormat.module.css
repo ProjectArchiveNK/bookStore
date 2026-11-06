@@ -1,0 +1,76 @@
+.format {
+  width: 100%;
+  display: flex;
+  padding: 4px;
+  box-sizing: border-box;
+  background-color: #eef1ff;
+  border-radius: 12px;
+  gap: 4px;
+}
+
+.format__btn {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.format__btnActive {
+  background: #fff;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+}
+
+.format__btn svg {
+  font-size: 24px;
+}
+
+.format__info {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+
+.format__info p {
+  white-space: nowrap;
+  color: grey;
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 450px) {
+  .format {
+    padding: 0px;
+    gap: 0px;
+    border-radius: 7px;
+  }
+
+  .format__btn {
+    gap: 5px;
+    padding: 5px 3px;
+    border-radius: 5px;
+  }
+
+  .format__btn svg {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 350px) {
+  .format__info p {
+    display: none;
+  }
+
+  .format__btn {
+    gap: 0;
+  }
+}

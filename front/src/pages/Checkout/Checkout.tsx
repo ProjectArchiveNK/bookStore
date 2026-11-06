@@ -9,17 +9,21 @@ import ConfirmationStep from "./components/ConfirmationStep";
 import OrderNumberStep from "./components/OrderNumberStep";
 import { sendOrder } from "./services/orderService";
 import { generateOrderNumber } from "./generateOrderNumber";
-import { clearCart, setOrderNumber } from "../../app/store/cartSlice";
-import { useNavigate } from "react-router-dom";
+import {
+  clearCart,
+  removeFromCart,
+  setOrderNumber,
+} from "../../app/store/cartSlice";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const Checkout = () => {
   const booksId = useSelector((state: RootState) => state.cart.books);
   const orderNumber = useSelector((state: RootState) => state.cart.orderNumber);
-  const buyNowBook = useSelector((state: RootState) => state.cart.buyNowBook);
-  console.log("Checkout Checkout - ", buyNowBook);
-
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { state } = useLocation();
+
+  const selectedBookId = state?.selectedBookId ?? null;
 
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState({
@@ -32,50 +36,99 @@ const Checkout = () => {
   const booksCart = booksId.map((item) => ({
     ...booksInfo.find((book) => book.id === item.id),
     quantity: item.quantity,
+    version: item.version,
   }));
 
-  const totalPrice = booksCart.reduce(
-    (total, book) => total + book.bookPrice * book.quantity,
+  const checkoutBooks = selectedBookId
+    ? booksCart.filter((book) => book.id === selectedBookId)
+    : booksCart;
+
+  const totalPrice = checkoutBooks.reduce(
+    (total, book) =>
+      total +
+      (book.version === "printed" ? book.printPrice : book.bookPrice) *
+        book.quantity,
     0,
   );
+
+  const getBookPrice = (book) =>
+    book.version === "printed" ? book.printPrice : book.bookPrice;
 
   const handleSubmit = async () => {
     setIsLoading(true);
 
-    const order = booksCart
+    const order = checkoutBooks
       .map(
         (book) =>
-          `${book.bookName} — ${book.bookAuthor}\n${book.quantity} шт. × ${book.bookPrice.toLocaleString("ru-RU")} ₽ = ${(book.bookPrice * book.quantity).toLocaleString("ru-RU")} ₽`,
+          `${book.bookName} — ${book.bookAuthor}\n${book.version === "printed" ? "Печатная" : "Электронная"} версия\n${book.quantity} шт. × ${getBookPrice(book).toLocaleString("ru-RU")} ₽ = ${(getBookPrice(book) * book.quantity).toLocaleString("ru-RU")} ₽`,
       )
       .join("\n\n");
 
+    const authorsOrders = checkoutBooks.reduce(
+      (acc, book) => {
+        const email = book.emailAuthor;
+
+        if (!acc[email]) {
+          acc[email] = [];
+        }
+
+        acc[email].push(book);
+
+        return acc;
+      },
+      {} as Record<string, typeof checkoutBooks>,
+    );
+
     try {
       await sendOrder({
+        emailAuthor: "projectarchivenk@gmail.com",
         name: formData.name,
         email: formData.email,
+        emailCustomer: formData.email,
         telegram: formData.telegram,
         order,
         orderNumber,
         total: totalPrice.toLocaleString("ru-RU"),
       });
-      window.open(`https://t.me/nikita_kytilov `, "_blank");
+
+      for (const [emailAuthor, books] of Object.entries(authorsOrders)) {
+        const order = books
+          .map(
+            (book) =>
+              `${book.bookName} — ${book.bookAuthor}\n${book.version === "printed" ? "Печатная" : "Электронная"} версия\n${book.quantity} шт. × ${getBookPrice(book).toLocaleString("ru-RU")} ₽ = ${(getBookPrice(book) * book.quantity).toLocaleString("ru-RU")} ₽`,
+          )
+          .join("\n\n");
+
+        const total = books.reduce(
+          (sum, book) => sum + getBookPrice(book) * book.quantity,
+          0,
+        );
+
+        await sendOrder({
+          emailAuthor,
+          name: formData.name,
+          email: formData.email,
+          emailCustomer: "",
+          telegram: formData.telegram,
+          order,
+          orderNumber,
+          total: total.toLocaleString("ru-RU"),
+        });
+      }
+
+      if (selectedBookId) {
+        dispatch(removeFromCart(selectedBookId));
+      } else {
+        dispatch(clearCart());
+      }
+
+      navigate("/cart");
     } catch (error) {
       console.error("Ошибка отправки:", error);
     } finally {
       setIsLoading(false);
-      dispatch(clearCart());
-      navigate("/cart");
     }
   };
-
-  // разные почты в зависимости от автора
-
-  // не понятно что карточка добовляется в карзину
-  // анимация ! должна появляться каждый раз при нажатии на "далее" в 2 окне оформления
-  // при повторном оформлении показывать текст что код обновиться
-
-  // в футор добавить контакты
-  // когда будут заказы от разных авторов и будут ссылки на разные тг че делать если в заказе 2 книги от 2 разных авторов?
 
   return (
     <div className={styles.wrapper}>
@@ -96,10 +149,10 @@ const Checkout = () => {
         />
       </div>
 
-      <h1>{orderNumber}</h1>
+      {/* <h1>{orderNumber}</h1>
       <button onClick={() => setStep(0)}>Step 1</button>
       <button onClick={() => setStep(1)}>Step 2</button>
-      <button onClick={() => setStep(2)}>Step 3</button>
+      <button onClick={() => setStep(2)}>Step 3</button> */}
 
       <div className={styles.card}>
         {step === 0 && (
@@ -113,7 +166,7 @@ const Checkout = () => {
         {step === 1 && (
           <ConfirmationStep
             formData={formData}
-            booksCart={booksCart}
+            booksCart={checkoutBooks}
             totalPrice={totalPrice}
             onBack={() => setStep(0)}
             onNext={() => {

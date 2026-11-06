@@ -38,8 +38,20 @@ const ConfirmationStep = ({
 
           {booksCart.map((book) => (
             <div key={book.id} className={styles.infoRow}>
-              <p>{`${book.bookName} × ${book.quantity}`}</p>
-              <p>{`${(book.bookPrice * book.quantity).toLocaleString("ru-RU")} ₽`}</p>
+              <p>
+                {book.bookName} (
+                {book.version === "printed" ? "Печатная" : "Электронная"}) ×
+                {book.quantity}
+              </p>
+
+              <p>
+                {(
+                  (book.version === "printed"
+                    ? book.printPrice
+                    : book.bookPrice) * book.quantity
+                ).toLocaleString("ru-RU")}{" "}
+                ₽
+              </p>
             </div>
           ))}
         </div>

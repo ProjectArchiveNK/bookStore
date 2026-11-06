@@ -24,3 +24,11 @@
 .wrapper__searchIcon {
   font-size: 70px;
 }
+
+@media (max-width: 700px) {
+  .wrapper {
+    padding: 0 5px;
+    margin: 20px 0 30px 0;
+    gap: 20px;
+  }
+}

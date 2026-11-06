@@ -13,6 +13,7 @@ const Catalog = () => {
           bookName={book.bookName}
           bookAuthor={book.bookAuthor}
           bookPrice={book.bookPrice}
+          printPrice={book.printPrice}
           delay={book.delay}
         />
       ))}

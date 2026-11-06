@@ -16,7 +16,7 @@ const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: "catalog", element: <Catalog /> },
       { path: "cart", element: <Cart /> },
-      { path: "/buy-now", element: <CartBuyNow /> },
+      { path: "/buy-now/:bookId", element: <CartBuyNow /> },
       // { path: "profile", element: <Profile /> },
       { path: "books/:id", element: <BookDetails /> },
       { path: "/checkout", element: <Checkout /> },

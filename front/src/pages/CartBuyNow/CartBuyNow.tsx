@@ -1,52 +1,42 @@
-import { motion } from "framer-motion";
+import styles from "./cartBuyNow.module.css";
+import { useParams } from "react-router-dom";
+import { booksInfo } from "../../data/books";
+import { useSelector } from "react-redux";
+import type { RootState } from "../../app/store/store";
 import CartHeader from "../../shared/CartHeader/CartHeader";
 import CartItem from "../../shared/CartItem/CartItem";
-import CartSummary from "../../shared/CartSummary/CartSummary";
-import styles from "./cartBuyNow.module.css";
-import { useDispatch, useSelector } from "react-redux";
-import type { RootState } from "../../app/store/store";
+import CartSummary from "../../shared/CartSummary/CartSummary.tsx";
+import { motion } from "framer-motion";
 import { ShoppingCartOutlined } from "@ant-design/icons";
-import { booksInfo } from "../../data/books";
-// import { useNavigate } from "react-router-dom";
-import {
-  clearBuyNowBook,
-  decreaseBuyNowQuantity,
-  increaseBuyNowQuantity,
-} from "../../app/store/cartSlice";
 
 const CartBuyNow = () => {
-  const buyNowBook = useSelector((state: RootState) => state.cart.buyNowBook);
-  //   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const { bookId } = useParams();
+  const books = useSelector((state: RootState) => state.cart.books);
 
-  const booksCart = buyNowBook
-    ? [
-        {
-          ...booksInfo.find((book) => book.id === buyNowBook.id),
-          quantity: buyNowBook.quantity,
-        },
-      ]
-    : [];
+  const booksCart = books
+    .filter((item) => item.id === Number(bookId))
+    .map((item) => ({
+      ...booksInfo.find((book) => book.id === item.id)!,
+      quantity: item.quantity,
+      version: item.version,
+    }));
 
-  console.log(buyNowBook, booksCart);
+  const totalPrice = booksCart.reduce(
+    (total, book) =>
+      total +
+      (book.version === "printed" ? book.printPrice : book.bookPrice) *
+        book.quantity,
+    0,
+  );
 
   return (
     <div className={styles.wrapper}>
-      <CartHeader
-        booksCart={booksCart}
-        onClear={() => dispatch(clearBuyNowBook())}
-      />
-      {/* clearBuyNowBook */}
-      <CartItem
-        booksCart={booksCart}
-        onDecrease={() => dispatch(decreaseBuyNowQuantity())}
-        onIncrease={() => dispatch(increaseBuyNowQuantity())}
-        onRemove={() => dispatch(clearBuyNowBook())}
-      />
+      <CartHeader booksCart={booksCart} isBuyNow />
+
+      <CartItem booksCart={booksCart} />
 
       {booksCart.length > 0 ? (
-        // <CartSummary totalPrice={totalPrice} />
-        <CartSummary totalPrice={123} />
+        <CartSummary totalPrice={totalPrice} selectedBookId={Number(bookId)} />
       ) : (
         <motion.div
           initial={{ opacity: 0 }}

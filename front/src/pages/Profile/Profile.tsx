@@ -1,5 +1,3 @@
-// ЛК
-
 const Profile = () => {
   return (
     <>

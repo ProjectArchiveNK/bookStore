@@ -18,7 +18,10 @@ const CopyButton = () => {
         setTimeout(() => setCopied(false), 2000);
       }}
     >
-      {copied ? "Скопировано!" : "Скопировать"}
+      <p className={styles.wrapper__copyText}>
+        {copied ? "Скопировано!" : "Скопировать"}
+      </p>
+
       {copied ? (
         <CheckOutlined className={styles.wrapper__copiedIcon} />
       ) : (
