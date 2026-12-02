@@ -41,6 +41,12 @@
   cursor: not-allowed;
 }
 
+@media (max-width: 600px) {
+  .quantity strong {
+    font-size: 14px;
+  }
+}
+
 @media (max-width: 380px) {
   .quantity {
     gap: 5px;
@@ -57,22 +63,3 @@
     font-size: 18px;
   }
 }
-
-/* @media (max-width: 320px) {
-  .quantity {
-    gap: 3px;
-  }
-
-  .quantity strong {
-    min-width: 15px;
-    font-size: 14px;
-    font-weight: 500;
-  }
-
-  .quantity button {
-    width: 23px;
-    height: 23px;
-    border-radius: 3px;
-    font-size: 16px;
-  }
-} */

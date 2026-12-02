@@ -110,7 +110,8 @@ export const booksInfo = [
   {
     id: 10,
     image: "/books/test__foto7.jpg",
-    bookName: "Клуб инфантильных идиотов",
+    bookName:
+      "Клуб инфантильных идиотов идиотов идиотов идиотов идиотов идиотов идиотов идиотов",
     bookAuthor: "Новиков Александр",
     emailAuthor: "pixelnkc1@gmail.com",
     bookPrice: 499,

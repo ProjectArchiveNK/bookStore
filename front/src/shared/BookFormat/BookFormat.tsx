@@ -7,6 +7,7 @@ const BookFormat = ({
   printPrice,
   bookPrice,
   showIcons = true,
+  hideIconsOnMobile = false,
 }) => {
   return (
     <div className={styles.format} onClick={(e) => e.stopPropagation()}>
@@ -14,11 +15,22 @@ const BookFormat = ({
         className={`${styles.format__btn} ${version === "electronic" ? styles.format__btnActive : ""}`}
         onClick={() => setVersion("electronic")}
       >
-        <MobileOutlined />
+        <MobileOutlined
+          className={
+            hideIconsOnMobile ? styles.hideOnMobile : styles.format__icon
+          }
+        />
 
         <div className={styles.format__info}>
           {showIcons && <strong>Электронная</strong>}
-          <p>{bookPrice.toLocaleString("ru-RU")} ₽</p>
+
+          <p
+            className={
+              hideIconsOnMobile ? styles.format__price : styles.format__default
+            }
+          >
+            {bookPrice.toLocaleString("ru-RU")} ₽
+          </p>
         </div>
       </button>
 
@@ -26,11 +38,22 @@ const BookFormat = ({
         className={`${styles.format__btn} ${version === "printed" ? styles.format__btnActive : ""}`}
         onClick={() => setVersion("printed")}
       >
-        <ReadOutlined />
+        <ReadOutlined
+          className={
+            hideIconsOnMobile ? styles.hideOnMobile : styles.format__icon
+          }
+        />
 
         <div className={styles.format__info}>
           {showIcons && <strong>Печатная</strong>}
-          <p>{printPrice.toLocaleString("ru-RU")} ₽</p>
+
+          <p
+            className={
+              hideIconsOnMobile ? styles.format__price : styles.format__default
+            }
+          >
+            {printPrice.toLocaleString("ru-RU")} ₽
+          </p>
         </div>
       </button>
     </div>

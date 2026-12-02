@@ -12,10 +12,13 @@ import {
 import { useDispatch } from "react-redux";
 import BookFormat from "../BookFormat/BookFormat";
 import QuantityControl from "../QuantityControl/QuantityControl";
+import { useMediaQuery } from "react-responsive";
 
 const CartItem = ({ booksCart, showBuyButton = false }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  const isMobile = useMediaQuery({ maxWidth: 430 });
 
   return (
     <>
@@ -34,23 +37,50 @@ const CartItem = ({ booksCart, showBuyButton = false }) => {
               onClick={() => navigate(`/books/${book.id}`)}
               className={styles.wrapper__book}
             >
-              <div className={styles.wrapper__bookContent}>
-                <img src={book.image} alt="book__foto" />
+              <div className={styles.wrapper__bookPreview}>
+                <div className={styles.wrapper__bookDetailsMob}>
+                  <h3>{book.bookName}</h3>
+                  <p>{book.bookAuthor}</p>
+                </div>
 
-                <div className={styles.wrapper__info}>
-                  <div className={styles.wrapper__bookTitle}>
+                <img
+                  src={book.image}
+                  className={styles.wrapper__bookImage}
+                  alt="book__foto"
+                />
+              </div>
+
+              <div className={styles.wrapper__info}>
+                <div className={styles.wrapper__bookTitle}>
+                  <div className={styles.wrapper__bookDetails}>
                     <h3>{book.bookName}</h3>
                     <p>{book.bookAuthor}</p>
                   </div>
 
-                  <p className={styles.wrapper__description}>
-                    Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-                    Doloremque in adipisci dicta voluptas molestiae iusto autem
-                    voluptate, nemo quos nihil quam rerum, impedit ab sunt saepe
-                    fugiat eligendi. Obcaecati, nostrum.
-                  </p>
+                  <h3 className={styles.wrapper__bookPrice}>
+                    {(unitPrice * book.quantity).toLocaleString("ru-RU")} ₽
+                  </h3>
 
-                  <div className={styles.wrapper__format}>
+                  <button
+                    className={styles.wrapper__deleteButton}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      dispatch(removeFromCart(book.id));
+                    }}
+                  >
+                    <DeleteOutlined />
+                  </button>
+                </div>
+
+                <p className={styles.wrapper__description}>
+                  Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                  Doloremque in adipisci dicta voluptas molestiae iusto autem
+                  voluptate, nemo quos nihil quam rerum, impedit ab sunt saepe
+                  fugiat eligendi. Obcaecati, nostrum.
+                </p>
+
+                <div className={styles.wrapper__format}>
+                  <div className={styles.wrapper__formatContainer}>
                     <BookFormat
                       version={book.version}
                       setVersion={(value) =>
@@ -58,7 +88,23 @@ const CartItem = ({ booksCart, showBuyButton = false }) => {
                       }
                       printPrice={book.printPrice}
                       bookPrice={book.bookPrice}
+                      showIcons={!isMobile}
                     />
+                  </div>
+
+                  <div
+                    className={styles.wrapper__actions}
+                    style={{ gap: book.version === "printed" ? "10px" : "0px" }}
+                  >
+                    <div className={styles.wrapper__quantityContainer}>
+                      {book.version === "printed" && (
+                        <QuantityControl
+                          quantity={book.quantity}
+                          onIncrease={() => dispatch(increaseQuantity(book.id))}
+                          onDecrease={() => dispatch(decreaseQuantity(book.id))}
+                        />
+                      )}
+                    </div>
 
                     {showBuyButton && (
                       <button
@@ -75,36 +121,29 @@ const CartItem = ({ booksCart, showBuyButton = false }) => {
                         }}
                       >
                         <ThunderboltOutlined />
-                        Купить сейчас
+                        <span className={styles.wrapper__buyNowText}>
+                          Купить сейчас
+                        </span>
+                        <span className={styles.wrapper__buyNowShort}>
+                          Купить
+                        </span>
                       </button>
                     )}
                   </div>
-                </div>
-              </div>
 
-              <div className={styles.wrapper__quantity}>
-                <button
-                  className={styles.wrapper__deleteButton}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    dispatch(removeFromCart(book.id));
-                  }}
-                >
-                  <DeleteOutlined />
-                </button>
+                  <div className={styles.wrapper__priceQuantity}>
+                    {book.version === "printed" && (
+                      <QuantityControl
+                        quantity={book.quantity}
+                        onIncrease={() => dispatch(increaseQuantity(book.id))}
+                        onDecrease={() => dispatch(decreaseQuantity(book.id))}
+                      />
+                    )}
 
-                <div className={styles.wrapper__priceQuantity}>
-                  {book.version === "printed" && (
-                    <QuantityControl
-                      quantity={book.quantity}
-                      onIncrease={() => dispatch(increaseQuantity(book.id))}
-                      onDecrease={() => dispatch(decreaseQuantity(book.id))}
-                    />
-                  )}
-
-                  <h3>
-                    {(unitPrice * book.quantity).toLocaleString("ru-RU")}₽
-                  </h3>
+                    <h3 className={styles.wrapper__totalPrice}>
+                      {(unitPrice * book.quantity).toLocaleString("ru-RU")} ₽
+                    </h3>
+                  </div>
                 </div>
               </div>
             </motion.div>

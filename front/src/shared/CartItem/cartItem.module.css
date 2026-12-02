@@ -1,5 +1,5 @@
 .wrapper__book {
-  flex: 1;
+  height: 170px;
   border-radius: 15px;
   padding: 15px 20px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
@@ -8,21 +8,26 @@
   align-items: center;
 }
 
-.wrapper__bookContent {
-  width: 80%;
-  min-width: 0;
-  height: 150px;
-  display: flex;
+.wrapper__bookPreview {
+  width: 150px;
+  height: 100%;
+  margin-right: 15px;
+  text-align: left;
 }
 
-.wrapper__book img {
+.wrapper__bookImage {
+  max-width: 150px;
+  height: 100% !important;
   aspect-ratio: 3 / 4;
+  display: block;
+  object-position: left center;
   object-fit: cover;
-  margin-right: 15px;
+  object-position: center;
   border-radius: 10px;
 }
 
 .wrapper__info {
+  height: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -39,15 +44,31 @@
 
 .wrapper__bookTitle {
   display: flex;
-  align-items: center;
   gap: 20px;
 }
 
-.wrapper__bookTitle h3,
-.wrapper__bookTitle p {
+.wrapper__bookDetails {
+  max-width: 90%;
+}
+
+.wrapper__bookDetailsMob {
+  width: 150px;
+  display: none;
+  flex-direction: column;
+}
+
+.wrapper__bookDetails h3,
+.wrapper__bookDetails p,
+.wrapper__bookDetailsMob h3,
+.wrapper__bookDetailsMob p {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.wrapper__bookPrice {
+  display: none;
+  color: #4361ee;
 }
 
 .wrapper__description {
@@ -60,19 +81,54 @@
 }
 
 .wrapper__format {
+  height: 50.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wrapper__formatContainer {
   width: 300px;
 }
 
-.wrapper__quantity {
+.wrapper__actions {
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: end;
-  align-self: stretch;
 }
 
-.wrapper__quantity h3 {
-  color: #4361ee;
+.wrapper__quantityContainer {
+  display: none;
+}
+
+.wrapper__buyNow {
+  width: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #4361ee;
+  color: white;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease;
+}
+
+.wrapper__buyNow svg {
+  font-size: 22px;
+}
+
+.wrapper__buyNow:hover {
+  background-color: #3a56d4;
+  transform: translateY(-5px);
+}
+
+.wrapper__buyNowShort {
+  display: none;
 }
 
 .versionSwitch :global(.ant-segmented-item) {
@@ -85,11 +141,11 @@
 
 .wrapper__deleteButton {
   padding: 10px;
-  margin-left: 10px;
   border-radius: 10px;
   border: none;
   background: none;
   cursor: pointer;
+  margin-left: auto;
   font-size: 22px;
   color: grey;
   transition-duration: 200ms;
@@ -102,8 +158,162 @@
 }
 
 .wrapper__priceQuantity {
-  height: 40px;
+  width: 220px;
+  flex-shrink: 0;
+  height: 50.5px;
+  margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+}
+
+.wrapper__totalPrice {
+  color: #4361ee;
+  margin-left: auto;
+}
+
+@media (max-width: 1000px) {
+  .wrapper__book {
+    height: 220px;
+  }
+  .wrapper__format {
+    height: auto;
+    flex-direction: column;
+  }
+
+  .wrapper__formatContainer {
+    width: 100%;
+  }
+
+  .wrapper__buyNow {
+    width: 100%;
+    padding: 10px 20px;
+    border-radius: 8px;
+  }
+  .wrapper__quantityContainer,
+  .wrapper__bookPrice {
+    display: flex;
+  }
+
+  .wrapper__priceQuantity {
+    display: none;
+  }
+
+  .wrapper__bookDetails {
+    max-width: 70%;
+  }
+}
+
+@media (max-width: 800px) {
+  .wrapper__bookDetails {
+    max-width: 60%;
+  }
+}
+
+@media (max-width: 600px) {
+  .wrapper__bookDetails {
+    max-width: 50%;
+  }
+
+  .wrapper__book {
+    padding: 10px 10px;
+  }
+
+  .wrapper__bookPrice,
+  .wrapper__bookDetails h3,
+  .wrapper__bookDetailsMob h3 {
+    font-size: 16px;
+  }
+
+  .wrapper__bookDetails p,
+  .wrapper__bookDetailsMob p,
+  .wrapper__description {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 500px) {
+  .wrapper__bookDetails {
+    display: none;
+  }
+
+  .wrapper__bookTitle {
+    align-items: center;
+  }
+
+  .wrapper__deleteButton {
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 18px;
+  }
+
+  .wrapper__book {
+    height: 160px;
+  }
+
+  .wrapper__buyNow {
+    padding: 8px 20px;
+    font-size: 13px;
+  }
+
+  .wrapper__buyNow svg {
+    font-size: 18px;
+  }
+
+  .wrapper__description {
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+}
+
+@media (max-width: 470px) {
+  .wrapper__buyNowText {
+    display: none;
+  }
+
+  .wrapper__buyNowShort {
+    display: flex;
+  }
+}
+
+@media (max-width: 430px) {
+  .wrapper__book {
+    height: 140px;
+  }
+
+  .wrapper__format {
+    gap: 5px;
+  }
+}
+
+@media (max-width: 400px) {
+  .wrapper__buyNowShort {
+    display: none;
+  }
+
+  .wrapper__deleteButton {
+    padding: 7px;
+    border-radius: 5px;
+    font-size: 16px;
+  }
+
+  .wrapper__bookTitle {
+    display: flex;
+    gap: 10px;
+  }
+
+  .wrapper__book {
+    height: 130px;
+  }
+}
+
+@media (max-width: 320px) {
+  .wrapper__buyNow {
+    padding: 8px 5px;
+    font-size: 13px;
+  }
+
+  .wrapper__book {
+    height: 120px;
+  }
 }
