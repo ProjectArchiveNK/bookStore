@@ -8,7 +8,8 @@ export const booksInfo = [
     bookPrice: 5001,
     printPrice: 10001,
     delay: 0,
-    description: "Описание книги...",
+    description:
+      "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quas quae repudiandae, provident enim dicta quasi, tempora natus odit aliquid suscipit dolores id. Error illum enim molestias vero ut, a obcaecati?",
     isFeatured: true,
   },
   {
@@ -20,7 +21,10 @@ export const booksInfo = [
     bookPrice: 5002,
     printPrice: 10002,
     delay: 100,
-    description: "Описание книги 2 ...",
+    description:
+      // "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quas quae repudiandae, provident enim dicta quasi, tempora natus odit aliquid suscipit dolores id. Error illum enim molestias vero ut, a obcaecati?",
+      "Быть тупым — удобно. Ничего не менять — ещё проще. Всегда можно найти виноватого и продолжать жить так, будто тебе все должны. Но что, если однажды за тебя решат, каким ты должен быть? Появляется новый проект — «Воспитатель». Его задача проста: исправить мужчин, неспособных справиться с собственной жизнью. Каждый будет подчинён новым правилам. Каждый будет разобран и переписан заново. И пока одни примут это как спасение, остаётся главный вопрос: как долго будут исправлять ненадёжных мужчин — и кто окажется следующим? Быть тупым — удобно. Ничего не менять — ещё проще. Всегда можно найти виноватого и продолжать жить так, будто тебе все должны. Но что, если однажды за тебя решат, каким ты должен быть? Появляется новый проект — «Воспитатель». Его задача проста: исправить мужчин, неспособных справиться с собственной жизнью. Каждый будет подчинён новым правилам. Каждый будет разобран и переписан заново. И пока одни примут это как спасение, остаётся главный вопрос: как долго будут исправлять ненадёжных мужчин — и кто окажется следующим? Быть тупым — удобно. Ничего не менять — ещё проще. Всегда можно найти виноватого и продолжать жить так, будто тебе все должны. Но что, если однажды за тебя решат, каким ты должен быть? Появляется новый проект — «Воспитатель». Его задача проста: исправить мужчин, неспособных справиться с собственной жизнью. Каждый будет подчинён новым правилам. Каждый будет разобран и переписан заново. И пока одни примут это как спасение, остаётся главный вопрос: как долго будут исправлять ненадёжных мужчин — и кто окажется следующим? Быть тупым — удобно. Ничего не менять — ещё проще. Всегда можно найти виноватого и продолжать жить так, будто тебе все должны. Но что, если однажды за тебя решат, каким ты должен быть? Появляется новый проект — «Воспитатель». Его задача проста: исправить мужчин, неспособных справиться с собственной жизнью. Каждый будет подчинён новым правилам. Каждый будет разобран и переписан заново. И пока одни примут это как спасение, остаётся главный вопрос: как долго будут исправлять ненадёжных мужчин — и кто окажется следующим?",
+
     isFeatured: true,
   },
   {
@@ -32,7 +36,8 @@ export const booksInfo = [
     bookPrice: 5003,
     printPrice: 10003,
     delay: 200,
-    description: "Описание книги 3 ...",
+    description:
+      "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quas quae repudiandae, provident enim dicta quasi, tempora natus odit aliquid suscipit dolores id. Error illum enim molestias vero ut, a obcaecati?",
     isFeatured: false,
   },
   {
@@ -44,7 +49,9 @@ export const booksInfo = [
     bookPrice: 5004,
     printPrice: 10004,
     delay: 300,
-    description: "Описание книги 4 ...",
+
+    description:
+      "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quas quae repudiandae, provident enim dicta quasi, tempora natus odit aliquid suscipit dolores id. Error illum enim molestias vero ut, a obcaecati?",
     isFeatured: true,
   },
   {
@@ -56,7 +63,9 @@ export const booksInfo = [
     bookPrice: 5005,
     printPrice: 10005,
     delay: 400,
-    description: "Описание книги 5 ...",
+    description:
+      "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quas quae repudiandae, provident enim dicta quasi, tempora natus odit aliquid suscipit dolores id. Error illum enim molestias vero ut, a obcaecati?",
+
     isFeatured: false,
   },
   {
@@ -68,7 +77,9 @@ export const booksInfo = [
     bookPrice: 5006,
     printPrice: 10006,
     delay: 500,
-    description: "Описание книги 6 ...",
+    description:
+      "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quas quae repudiandae, provident enim dicta quasi, tempora natus odit aliquid suscipit dolores id. Error illum enim molestias vero ut, a obcaecati?",
+
     isFeatured: false,
   },
   {
@@ -80,7 +91,9 @@ export const booksInfo = [
     bookPrice: 5007,
     printPrice: 10007,
     delay: 500,
-    description: "Описание книги 6 ...",
+    description:
+      "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quas quae repudiandae, provident enim dicta quasi, tempora natus odit aliquid suscipit dolores id. Error illum enim molestias vero ut, a obcaecati?",
+
     isFeatured: false,
   },
   {
@@ -92,7 +105,9 @@ export const booksInfo = [
     bookPrice: 5008,
     printPrice: 10008,
     delay: 500,
-    description: "Описание книги 6 ...",
+    description:
+      "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quas quae repudiandae, provident enim dicta quasi, tempora natus odit aliquid suscipit dolores id. Error illum enim molestias vero ut, a obcaecati?",
+
     isFeatured: false,
   },
   {
@@ -104,7 +119,9 @@ export const booksInfo = [
     bookPrice: 5009,
     printPrice: 10009,
     delay: 500,
-    description: "Описание книги 6 ...",
+    description:
+      "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quas quae repudiandae, provident enim dicta quasi, tempora natus odit aliquid suscipit dolores id. Error illum enim molestias vero ut, a obcaecati?",
+
     isFeatured: false,
   },
   {
@@ -118,7 +135,8 @@ export const booksInfo = [
     printPrice: 1010,
     delay: 500,
     description:
-      "Быть тупым — удобно. Ничего не менять — ещё проще. Всегда можно найти виноватого и продолжать жить так, будто тебе все должны. Но что, если однажды за тебя решат, каким ты должен быть? Появляется новый проект — «Воспитатель». Его задача проста: исправить мужчин, неспособных справиться с собственной жизнью. Каждый будет подчинён новым правилам. Каждый будет разобран и переписан заново. И пока одни примут это как спасение, остаётся главный вопрос: как долго будут исправлять ненадёжных мужчин — и кто окажется следующим?",
+      "Быть тупым — удобно. Ничего не менять — ещё проще. Всегда можно найти виноватого и продолжать жить так, будто тебе все должны. Но что, если однажды за тебя решат, каким ты должен быть? Появляется новый проект — «Воспитатель». Его задача проста: исправить мужчин, неспособных справиться с собственной жизнью. Каждый будет подчинён новым правилам. Каждый будет разобран и переписан заново. И пока одни примут это как спасение, остаётся главный вопрос: как долго будут исправлять ненадёжных мужчин — и кто окажется следующим? Быть тупым — удобно. Ничего не менять — ещё проще. Всегда можно найти виноватого и продолжать жить так, будто тебе все должны. Но что, если однажды за тебя решат, каким ты должен быть? Появляется новый проект — «Воспитатель». Его задача проста: исправить мужчин, неспособных справиться с собственной жизнью. Каждый будет подчинён новым правилам. Каждый будет разобран и переписан заново. И пока одни примут это как спасение, остаётся главный вопрос: как долго будут исправлять ненадёжных мужчин — и кто окажется следующим? Быть тупым — удобно. Ничего не менять — ещё проще. Всегда можно найти виноватого и продолжать жить так, будто тебе все должны. Но что, если однажды за тебя решат, каким ты должен быть? Появляется новый проект — «Воспитатель». Его задача проста: исправить мужчин, неспособных справиться с собственной жизнью. Каждый будет подчинён новым правилам. Каждый будет разобран и переписан заново. И пока одни примут это как спасение, остаётся главный вопрос: как долго будут исправлять ненадёжных мужчин — и кто окажется следующим? Быть тупым — удобно. Ничего не менять — ещё проще. Всегда можно найти виноватого и продолжать жить так, будто тебе все должны. Но что, если однажды за тебя решат, каким ты должен быть? Появляется новый проект — «Воспитатель». Его задача проста: исправить мужчин, неспособных справиться с собственной жизнью. Каждый будет подчинён новым правилам. Каждый будет разобран и переписан заново. И пока одни примут это как спасение, остаётся главный вопрос: как долго будут исправлять ненадёжных мужчин — и кто окажется следующим?",
+    // "Быть тупым — удобно. Ничего не менять — ещё проще. Всегда можно найти виноватого и продолжать жить так, будто тебе все должны. Но что, если однажды за тебя решат, каким ты должен быть? Появляется новый проект — «Воспитатель». Его задача проста: исправить мужчин, неспособных справиться с собственной жизнью. Каждый будет подчинён новым правилам. Каждый будет разобран и переписан заново. И пока одни примут это как спасение, остаётся главный вопрос: как долго будут исправлять ненадёжных мужчин — и кто окажется следующим?",
     isFeatured: false,
   },
 ];

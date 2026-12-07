@@ -47,13 +47,9 @@
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 500px) {
   .quantity {
-    gap: 5px;
-  }
-
-  .quantity strong {
-    min-width: 20px;
+    padding: 3px 5px;
   }
 
   .quantity button {
@@ -61,5 +57,15 @@
     height: 25px;
     border-radius: 3px;
     font-size: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .quantity {
+    gap: 5px;
+  }
+
+  .quantity strong {
+    min-width: 20px;
   }
 }

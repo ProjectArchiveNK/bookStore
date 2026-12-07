@@ -1,6 +1,10 @@
 import styles from "./cartItem.module.css";
 import { AnimatePresence, motion } from "framer-motion";
-import { DeleteOutlined, ThunderboltOutlined } from "@ant-design/icons";
+import {
+  DeleteOutlined,
+  ShoppingCartOutlined,
+  ThunderboltOutlined,
+} from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 import {
   addToCart,
@@ -106,7 +110,7 @@ const CartItem = ({ booksCart, showBuyButton = false }) => {
                       )}
                     </div>
 
-                    {showBuyButton && (
+                    {showBuyButton ? (
                       <button
                         className={styles.wrapper__buyNow}
                         onClick={(e) => {
@@ -127,6 +131,19 @@ const CartItem = ({ booksCart, showBuyButton = false }) => {
                         <span className={styles.wrapper__buyNowShort}>
                           Купить
                         </span>
+                      </button>
+                    ) : (
+                      <button
+                        className={styles.wrapper__inCart}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigate("/cart");
+                        }}
+                      >
+                        <span className={styles.wrapper__inCartText}>
+                          В корзине
+                        </span>{" "}
+                        <ShoppingCartOutlined />
                       </button>
                     )}
                   </div>

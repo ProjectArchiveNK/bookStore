@@ -100,7 +100,8 @@
   display: none;
 }
 
-.wrapper__buyNow {
+.wrapper__buyNow,
+.wrapper__inCart {
   width: 180px;
   display: flex;
   align-items: center;
@@ -118,7 +119,8 @@
     transform 200ms ease;
 }
 
-.wrapper__buyNow svg {
+.wrapper__buyNow svg,
+.wrapper__inCart svg {
   font-size: 22px;
 }
 
@@ -185,7 +187,8 @@
     width: 100%;
   }
 
-  .wrapper__buyNow {
+  .wrapper__buyNow,
+  .wrapper__inCart {
     width: 100%;
     padding: 10px 20px;
     border-radius: 8px;
@@ -237,6 +240,10 @@
     display: none;
   }
 
+  .wrapper__info {
+    width: 100%;
+  }
+
   .wrapper__bookTitle {
     align-items: center;
   }
@@ -248,26 +255,24 @@
   }
 
   .wrapper__book {
-    height: 160px;
+    height: 175px;
   }
 
-  .wrapper__buyNow {
+  .wrapper__buyNow,
+  .wrapper__inCart {
     padding: 8px 20px;
     font-size: 13px;
   }
 
-  .wrapper__buyNow svg {
+  .wrapper__buyNow svg,
+  .wrapper__inCart svg {
     font-size: 18px;
-  }
-
-  .wrapper__description {
-    -webkit-line-clamp: 1;
-    line-clamp: 1;
   }
 }
 
-@media (max-width: 470px) {
-  .wrapper__buyNowText {
+@media (max-width: 480px) {
+  .wrapper__buyNowText,
+  .wrapper__inCartText {
     display: none;
   }
 
@@ -278,11 +283,7 @@
 
 @media (max-width: 430px) {
   .wrapper__book {
-    height: 140px;
-  }
-
-  .wrapper__format {
-    gap: 5px;
+    height: 160px;
   }
 }
 
@@ -301,19 +302,11 @@
     display: flex;
     gap: 10px;
   }
-
-  .wrapper__book {
-    height: 130px;
-  }
 }
 
 @media (max-width: 320px) {
   .wrapper__buyNow {
     padding: 8px 5px;
     font-size: 13px;
-  }
-
-  .wrapper__book {
-    height: 120px;
   }
 }
